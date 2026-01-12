@@ -1,0 +1,269 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>RX Store — Главная</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к контенту</a>
+
+  <header class="header" role="banner">
+    <div class="header__left">
+      <button class="icon-btn header__burger" type="button" aria-label="Открыть меню" data-action="toggle-sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="header__center">
+      <div class="search">
+        <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M16.4 16.4 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input class="search__input" type="search" placeholder="Поиск по магазину" aria-label="Поиск по магазину" />
+      </div>
+    </div>
+
+    <div class="header__right">
+      <button class="icon-btn" type="button" aria-label="Уведомления">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22Z" fill="currentColor" opacity=".9"/>
+          <path d="M18.5 16.8H5.5c1.4-1.5 2.2-3.2 2.2-5.2V9.8a4.3 4.3 0 0 1 8.6 0v1.8c0 2 .8 3.7 2.2 5.2Z"
+                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" opacity=".95"/>
+        </svg>
+      </button>
+
+      <button class="icon-btn" type="button" aria-label="Корзина">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 8h14l-1.2 7.5a2 2 0 0 1-2 1.7H9.2a2 2 0 0 1-2-1.6L5.2 4.5H3"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9.5 21a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Zm8 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z"
+                fill="currentColor" opacity=".9"/>
+        </svg>
+      </button>
+
+      <button class="avatar" type="button" aria-label="Профиль">
+        <span class="avatar__ring"></span>
+        <span class="avatar__dot"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="backdrop" data-action="close-sidebar" aria-hidden="true"></div>
+
+  <aside class="sidebar" role="navigation" aria-label="Основное меню">
+    <div class="sidebar__panel">
+      <div class="sidebar__top">
+        <nav class="nav">
+          <a class="nav__item nav__item--active" href="#">
+            <span class="nav__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="nav__label">Каталог</span>
+          </a>
+          <a class="nav__item" href="#">
+            <span class="nav__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 4h10a2 2 0 0 1 2 2v14H5V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="nav__label">Библиотека</span>
+          </a>
+          <a class="nav__item" href="#">
+            <span class="nav__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 6h14v12H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 12h8M7 15h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="nav__label">Новости</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar__divider"></div>
+
+      <section class="sidebar__section" aria-label="Быстрый запуск">
+        <div class="sidebar__section-head">
+          <span class="sidebar__section-title">Быстрый запуск</span>
+        </div>
+        <div class="quick" id="quickLaunch"></div>
+      </section>
+
+      <div class="sidebar__spacer"></div>
+
+      <div class="sidebar__bottom" aria-label="Системные кнопки">
+        <button class="round-btn" type="button" aria-label="Настройки">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.4a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M19 12a7.4 7.4 0 0 0-.1-1l2-1.4-2-3.5-2.4.6a7.8 7.8 0 0 0-1.7-1L14.5 3h-5L9.2 5.7a7.8 7.8 0 0 0-1.7 1L5.1 6.1l-2 3.5 2 1.4a7.4 7.4 0 0 0 0 2l-2 1.4 2 3.5 2.4-.6a7.8 7.8 0 0 0 1.7 1L9.5 21h5l.3-2.7a7.8 7.8 0 0 0 1.7-1l2.4.6 2-3.5-2-1.4c.1-.3.1-.7.1-1Z"
+                  fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" opacity=".9"/>
+          </svg>
+        </button>
+        <button class="round-btn" type="button" aria-label="Сообщество">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 12a4 4 0 1 1 8 0v2H8v-2Z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M4 20a7 7 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="round-btn" type="button" aria-label="Справка">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 18h.01" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M9.5 9.2A2.7 2.7 0 0 1 12 7.5c1.4 0 2.6 1 2.6 2.4 0 1.8-2 2-2 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" fill="none" stroke="currentColor" stroke-width="2" opacity=".85"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="content" role="main">
+    <div class="main__inner">
+      <!-- HERO -->
+      <section class="hero">
+        <article class="hero__banner card" id="heroBanner">
+          <div class="hero__overlay"></div>
+          <div class="hero__content">
+            <div class="hero__kicker">Featured</div>
+            <h1 class="hero__title">BIOHAZARD<br><span>requiem</span></h1>
+            <div class="hero__meta">
+              <span class="pill">Экшен</span>
+              <span class="pill">Хоррор</span>
+              <span class="pill">Новинка</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="hero__featured card" aria-label="Избранное">
+          <div class="featured__head">
+            <div class="featured__title">В центре внимания</div>
+          </div>
+          <div class="featured__list" id="featuredList"></div>
+        </aside>
+      </section>
+
+      <!-- Recommendations -->
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Рекомендации для вас <span class="section__arrow">›</span></h2>
+        </div>
+
+        <div class="carousel" data-carousel>
+          <button class="carousel__btn carousel__btn--left" type="button" aria-label="Прокрутить влево" data-carousel-prev>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="carousel__track" id="recommendations" data-carousel-track></div>
+          <button class="carousel__btn carousel__btn--right" type="button" aria-label="Прокрутить вправо" data-carousel-next>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6 15.5 12l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Discounts -->
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Скидки <span class="section__arrow">›</span></h2>
+        </div>
+
+        <div class="deals" id="discounts"></div>
+      </section>
+
+      <!-- Best New -->
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Лучшие новинки <span class="section__arrow">›</span></h2>
+        </div>
+
+        <div class="carousel" data-carousel>
+          <button class="carousel__btn carousel__btn--left" type="button" aria-label="Прокрутить влево" data-carousel-prev>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="carousel__track" id="newReleases" data-carousel-track></div>
+          <button class="carousel__btn carousel__btn--right" type="button" aria-label="Прокрутить вправо" data-carousel-next>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6 15.5 12l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Categories -->
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Категории <span class="section__arrow">›</span></h2>
+        </div>
+        <div class="categories" id="categories"></div>
+      </section>
+
+      <!-- Free games -->
+      <section class="section">
+        <div class="section__head section__head--icon">
+          <svg class="section__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 7h10v10H7z" fill="none" stroke="currentColor" stroke-width="2" opacity=".9"/>
+            <path d="M12 3v4M12 17v4M3 12h4M17 12h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+          </svg>
+          <h2 class="section__title">Бесплатные игры</h2>
+        </div>
+        <div class="free" id="freeGames"></div>
+      </section>
+
+      <!-- Lists (3 columns) -->
+      <section class="section">
+        <div class="lists3" id="rankLists"></div>
+      </section>
+
+      <!-- Trending -->
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">В тренде <span class="section__arrow">›</span></h2>
+        </div>
+        <div class="trending" id="trending"></div>
+      </section>
+
+      <!-- Updates -->
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Недавние обновления <span class="section__arrow">›</span></h2>
+        </div>
+
+        <div class="carousel carousel--compact" data-carousel>
+          <button class="carousel__btn carousel__btn--left" type="button" aria-label="Прокрутить влево" data-carousel-prev>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="carousel__track" id="updates" data-carousel-track></div>
+          <button class="carousel__btn carousel__btn--right" type="button" aria-label="Прокрутить вправо" data-carousel-next>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6 15.5 12l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer" role="contentinfo">
+        <div class="footer__inner">
+          <div class="footer__brand">
+            <div class="footer__logo">RX</div>
+          </div>
+          <div class="footer__cols">
+            <div class="footer__col">
+              <div class="footer__title">Пользовательское соглашение</div>
+              <div class="footer__text">
+                Сведения о магазине, правила возврата и поддержки — текст-плейсхолдер.
+                Условия могут изменяться без уведомления.
+              </div>
+              <div class="footer__text">© RX Store, 2026</div>
+            </div>
+            <div class="footer__col">
+              <div class="footer__title">Служба поддержки</div>
+              <div class="footer__text">
+                Помощь • Статус сервисов • Контакты — текст-плейсхолдер.
+              </div>
+              <div class="footer__text">Версия клиента: 1.0.0</div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
